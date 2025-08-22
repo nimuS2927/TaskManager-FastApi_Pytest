@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  db_backend:
+    image: postgres:15
+    restart: unless-stopped
+
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER:     ${DB_BACKEND_USER}
+      POSTGRES_PASSWORD: ${DB_BACKEND_PASSWORD}
+      POSTGRES_DB:       ${DB_BACKEND_NAME}
+      PGPORT:            ${DB_BACKEND_PORT}
+
+    volumes:
+      - ${DB_BACKEND_PATH_TO_DATABASE_DIR:-./backend/database/pgdata}:/var/lib/postgresql/data
+
+    ports:
+      - "${DB_BACKEND_PORT}:${DB_BACKEND_PORT}"
+
+    networks:
+      - backend_net
+
+  backend:
+    build: .
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    depends_on:
+      - db_backend
+
+    ports:
+      - "8000:8000"
+
+    networks:
+      - backend_net
+
+networks:
+  backend_net:
