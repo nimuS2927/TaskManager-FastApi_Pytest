@@ -970,4 +970,4 @@ standard = ["colorama (>=0.4)", "httptools (>=0.6.3)", "python-dotenv (>=0.13)",
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.11"
-content-hash = "a8c1397a060e3f27d116d83c5e1101eab972392f0f56a086dd87e17a733a0cc2"
+content-hash = "98c0ed316910201a63243de0ea9b4c99b5de81e432d188b888b0343781454693"

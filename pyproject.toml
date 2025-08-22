@@ -9,16 +9,17 @@ readme = "README.md"
 python = "^3.11"
 fastapi = "^0.116.1"
 uvicorn = "^0.35.0"
-black = "^25.1.0"
 sqlalchemy = "^2.0.43"
 alembic = "^1.16.4"
 psycopg = {extras = ["async", "binary"], version = "^3.2.9"}
 pydantic-settings = "^2.10.1"
+aiosqlite = "^0.21.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^25.1.0"
 pytest = "^8.4.1"
 pytest-asyncio = "^1.1.0"
 httpx = "^0.28.1"
-aiosqlite = "^0.21.0"
-
 
 [build-system]
 requires = ["poetry-core"]
